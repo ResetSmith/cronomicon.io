@@ -565,6 +565,8 @@ h3 { font: 600 1.2rem/1.3 var(--sans); margin: 0 0 8px; }
 .dual { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--r-surface); overflow: hidden; margin-top: 20px; }
 .dual div { background: var(--panel); padding: 16px 18px; font-size: 15px; color: var(--text-sec); }
 .dual b { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; color: var(--text); font-weight: 600; margin-bottom: 6px; }
+.dual-foot { margin: 14px 0 0; font-size: 15px; line-height: 1.55; color: var(--text-sec); }
+.dual-foot b { color: var(--text); font-weight: 600; }
 .src-badge { font: 500 12px/1 var(--mono); padding: 4px 6px; border-radius: var(--r-chip); }
 .src-badge.git { color: var(--text-sec); border: 1px solid var(--border-strong); }
 .src-badge.app { color: var(--accent); background: var(--accent-bg); }
@@ -650,7 +652,7 @@ h3 { font: 600 1.2rem/1.3 var(--sans); margin: 0 0 8px; }
 @media (max-width: 560px) { .facts { grid-template-columns: minmax(0, 1fr); } }
 .stack { display: grid; gap: 16px; }
 
-.topo-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 32px; }
+.topo-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 48px; margin-top: 32px; }
 .topo-notes p { margin: 0; color: var(--text-sec); font-size: 15.5px; }
 @media (max-width: 800px) { .topo-notes { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
 

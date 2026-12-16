@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cronomicon, the script orchestrator</title>
-  <meta name="description" content="Cronomicon schedules and runs Bash, Ansible, PowerShell, Perl and Python jobs from one web console, across every host, department and network zone. One Go binary, one SQLite file. Open source, Apache-2.0.">
+  <meta name="description" content="Cronomicon schedules and runs Bash, Ansible, PowerShell and Python jobs from one web console, across every host, department and network zone. One Go binary, one SQLite file. Open source, Apache-2.0.">
   <meta name="theme-color" content="#0a1119" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)">
   <link rel="canonical" href="https://cronomicon.io/">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Cronomicon">
   <meta property="og:title" content="Cronomicon: ancient rites of scheduling, made easy">
-  <meta property="og:description" content="Schedule and orchestrate Bash, Ansible, PowerShell, Perl and Python jobs from one binary.">
+  <meta property="og:description" content="Schedule and orchestrate Bash, Ansible, PowerShell and Python jobs from one binary.">
   <meta property="og:url" content="https://cronomicon.io/">
   <meta property="og:image" content="https://cronomicon.io/assets/img/og-image.png">
   <meta property="og:image:width" content="1280">
@@ -120,7 +120,7 @@
     <div class="hero-grid">
       <div>
         <h1>Ancient rites of scheduling, made easy.</h1>
-        <p class="lede">Cronomicon schedules and runs your <strong>Bash, Ansible, PowerShell, Perl and Python</strong> jobs from one web console, across every host, department and network zone. It ships as one Go binary with one SQLite file, and it’s open source.</p>
+        <p class="lede">Cronomicon schedules and runs your <strong>Bash, Ansible, PowerShell and Python</strong> jobs from one web console, across every host, department and network zone. It ships as one Go binary with one SQLite file, and it’s open source.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/ResetSmith/cronomicon"><svg><use href="#i-github"/></svg>Get Cronomicon</a>
           <a class="btn btn-ghost" href="#tour">Take the tour</a>
@@ -168,7 +168,6 @@
         <li class="lang" style="--c:#45b26b"><i></i>bash</li>
         <li class="lang" style="--c:#e05a5a"><i></i>ansible</li>
         <li class="lang" style="--c:#4da3d9"><i></i>powershell</li>
-        <li class="lang" style="--c:#7d8fd6"><i></i>perl</li>
         <li class="lang" style="--c:#e3c14d"><i></i>python</li>
       </ul>
     </div>
@@ -355,7 +354,7 @@
             <ol class="tour-points">
               <li id="runners-p1"><strong>Fleet health.</strong> Total, online, degraded and offline counts at a glance, and draining while a runner drains.</li>
               <li id="runners-p2"><strong>Status.</strong> Drain a runner or recover it from the console.</li>
-              <li id="runners-p3"><strong>Capabilities.</strong> Each runner reports its Ansible version, collections, Vault access and Python.</li>
+              <li id="runners-p3"><strong>Capabilities.</strong> Each runner reports its Ansible version, collections and Python.</li>
               <li id="runners-p4"><strong>Load.</strong> Running jobs against each runner’s limit.</li>
               <li id="runners-p5"><strong>Add a runner.</strong> Mint a single-use token and paste one command on the host.</li>
             </ol>
@@ -371,7 +370,7 @@
   <div class="wrap">
     <div class="band-head">
       <h2 id="compose-h">Build jobs from parts you already have</h2>
-      <p>Scripts, schedules and variables are separate, reusable pieces. Put them together into a job, then chain jobs into a workflow. Change a schedule once and every job that uses it follows.</p>
+      <p>Scripts, schedules and variables are separate, reusable pieces. Put them together into a job, then chain jobs into a workflow. Change a schedule once and every job that uses it follows. Each definition has one owner: its agency’s Git repository, or the app.</p>
     </div>
 
     <div class="compose">
@@ -388,7 +387,7 @@
         </li>
         <li>
           <h3>Attach variables and secrets by reference</h3>
-          <p>A job names the variables it needs and never holds their values. Values are resolved when the job is dispatched, from Cronomicon’s encrypted store or from HashiCorp Vault.</p>
+          <p>A job names the variables it needs and never holds their values. Values are resolved when the job is dispatched, from Cronomicon’s encrypted store or from the agency’s own secret store: HashiCorp Vault, OpenBao or AWS Secrets Manager.</p>
           <div class="parts"><span class="part">DB_HOST</span><span class="part">vault:db/backup</span></div>
         </li>
         <li>
@@ -415,9 +414,10 @@
   <span class="k">retries</span>: 2</pre>
         </div>
         <div class="dual">
-          <div><b>Keep it in Git <span class="src-badge git">git</span></b>Each agency’s definitions sync from its own GitLab repository on push. Validate them in CI with <code>cronomicon validate</code>, and review changes like any other code.</div>
-          <div><b>Or compose it in the app <span class="src-badge app">cronomicon</span></b>Build jobs, workflows and schedules in the browser and they go live immediately. Every edit keeps a revision you can restore.</div>
+          <div><b>Keep it in Git <span class="src-badge git">git</span></b>Each agency’s definitions sync from its own GitLab or GitHub repository on push. Cronomicon only reads the repository, so a read-only token is enough. Validate them in CI with <code>cronomicon validate</code>, and review changes like any other code.</div>
+          <div><b>Or build it in the app <span class="src-badge app">cronomicon</span></b>Build jobs, workflows and schedules in the browser and they go live immediately. Every edit keeps a revision you can restore.</div>
         </div>
+        <p class="dual-foot"><b>A definition can change owner and stay itself.</b> Hand one built in the app over to its repository, or keep one from Git in the app when its file is removed. Its runs, tags, notes and bindings go with it. To share a job with another agency, <b>Download files</b> gives a zip of everything it needs.</p>
       </div>
     </div>
   </div>
@@ -435,7 +435,7 @@
       <ul class="origin-list">
         <li><svg><use href="#o-cron"/></svg><div><h3>A schedule</h3><p>Cron with activation windows, intervals and one-off runs.</p></div><code>0 */4 * * *</code></li>
         <li><svg><use href="#o-click"/></svg><div><h3>A click</h3><p>Run now or later from the Run dialog, with per-run overrides.</p></div><code>Run now</code></li>
-        <li><svg><use href="#o-git"/></svg><div><h3>A Git push</h3><p>A GitLab webhook syncs definitions the moment they merge.</p></div><code>git push</code></li>
+        <li><svg><use href="#o-git"/></svg><div><h3>A Git push</h3><p>A GitLab or GitHub webhook syncs definitions the moment they merge.</p></div><code>git push</code></li>
         <li><svg><use href="#o-token"/></svg><div><h3>An API token</h3><p>Service accounts trigger runs from CI or other tools.</p></div><code>POST /trigger/…</code></li>
         <li><svg><use href="#o-react"/></svg><div><h3>Another run finishing</h3><p>Reactions fire when a job or workflow succeeds, fails or is stopped.</p></div><code>when a run fails</code></li>
         <li><svg><use href="#o-file"/></svg><div><h3>A file arriving</h3><p>Runners watch drop directories, including NFS and CIFS shares.</p></div><code>/drop/*.csv</code></li>
@@ -444,7 +444,7 @@
       <aside class="gates" aria-labelledby="gates-h">
         <h3 id="gates-h">The gates</h3>
         <p>Each trigger type goes through the gates that apply to it before a run is queued. A refused run is recorded with the reason, never silently dropped.</p>
-        <div class="gate"><svg><use href="#i-check"/></svg><div><b>Pause and freeze</b><span>Stop one job, or everything, for a maintenance window.</span></div></div>
+        <div class="gate"><svg><use href="#i-check"/></svg><div><b>Pause and freeze</b><span>Stop one job, or everything, for a maintenance window. A freeze also holds runs still waiting for a runner. Someone with Manage freezes can start one run through it, with a recorded reason.</span></div></div>
         <div class="gate"><svg><use href="#i-check"/></svg><div><b>Working calendars</b><span>Forbid holidays and blackout dates, or allow only certain days, on a schedule, a job or a workflow. A calendar can only prevent runs, never cause them.</span></div></div>
         <div class="gate"><svg><use href="#i-check"/></svg><div><b>Fleet capacity</b><span>Cap concurrent runs, then queue, skip or run in parallel per job.</span></div></div>
         <div class="gate"><svg><use href="#i-check"/></svg><div><b>Enabled and in use</b><span>No trigger can start a disabled job or one in the recycle bin.</span></div></div>
@@ -558,13 +558,13 @@
   <div class="wrap">
     <div class="band-head">
       <h2 id="run-h">Runners dial out. Nothing dials in.</h2>
-      <p>Turn on the local runner and the server reaches ordinary hosts over SSH itself, directly or through a bastion, for the agency you choose. For isolated networks, and for every other agency, install a runner agent inside the zone. It polls Cronomicon for work over HTTPS, so the zone needs no inbound firewall rules.</p>
+      <p>Turn on the local runner and the server reaches ordinary hosts over SSH itself, for the agency you choose. For any network the server can’t reach, and for every other agency, install a runner agent inside the zone. It polls Cronomicon for work over HTTPS, so the zone needs no inbound firewall rules.</p>
     </div>
 
     <div class="diagram">
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="Topology diagram, scrollable">
         <svg viewBox="0 0 960 420" role="img" aria-labelledby="topo-title">
-          <title id="topo-title">Topology diagram. Operators sign in to the Cronomicon server through single sign-on. As the local runner, the server reaches hosts db-01, web-01 and lb-01 over SSH through a bastion. Runner agents in three agencies’ isolated zones, agency-alpha, agency-beta and agency-gamma, poll the server over outbound HTTPS. The server also connects to GitLab, Vault and S3.</title>
+          <title id="topo-title">Topology diagram. Operators sign in to the Cronomicon server through single sign-on. As the local runner, the server reaches hosts db-01, web-01 and lb-01 directly over SSH. Runner agents in three agencies’ isolated zones, agency-alpha, agency-beta and agency-gamma, poll the server over outbound HTTPS. The server also reads Git repositories and secret stores, and connects to S3.</title>
           <defs>
             <marker id="tah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="d-arrow" d="M0 0 10 5 0 10z"/></marker>
             <marker id="tah-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="d-arrow primary" d="M0 0 10 5 0 10z"/></marker>
@@ -585,31 +585,28 @@
           <text class="d-sub" x="430" y="204">API, scheduler and UI</text>
           <text class="d-sub" x="376" y="238">one binary + cronomicon.db</text>
 
-          <!-- ssh side -->
-          <path class="d-edge" d="M360 205 H300" marker-end="url(#tah)"/>
-          <text class="d-label" x="310" y="196">SSH</text>
-          <rect class="d-node" x="186" y="182" width="112" height="46" rx="4"/>
-          <text class="d-title" x="242" y="202" text-anchor="middle">bastion</text>
-          <text class="d-sub" x="242" y="218" text-anchor="middle">ProxyJump</text>
-          <path class="d-edge" d="M186 205 H166 Q156 205 156 195 V137 Q156 127 146 127 H138" marker-end="url(#tah)"/>
-          <path class="d-edge" d="M166 205 H138" marker-end="url(#tah)"/>
-          <path class="d-edge" d="M166 205 Q156 205 156 215 V273 Q156 283 146 283 H138" marker-end="url(#tah)"/>
-          <rect class="d-node" x="24" y="106" width="112" height="42" rx="4"/><text class="d-title mono" x="40" y="132">db-01</text>
-          <rect class="d-node" x="24" y="184" width="112" height="42" rx="4"/><text class="d-title mono" x="40" y="210">web-01</text>
-          <rect class="d-node" x="24" y="262" width="112" height="42" rx="4"/><text class="d-title mono" x="40" y="288">lb-01</text>
-          <text class="d-label" x="24" y="92">Hosts in scope</text>
+          <!-- ssh side: the local runner dials the hosts directly -->
+          <path class="d-edge" d="M360 205 H226 Q216 205 216 195 V137 Q216 127 206 127 H198" marker-end="url(#tah)"/>
+          <path class="d-edge" d="M226 205 H198" marker-end="url(#tah)"/>
+          <path class="d-edge" d="M226 205 Q216 205 216 215 V273 Q216 283 206 283 H198" marker-end="url(#tah)"/>
+          <text class="d-label" x="293" y="196" text-anchor="middle">SSH</text>
+          <text class="d-sub" x="293" y="224" text-anchor="middle">the local runner</text>
+          <rect class="d-node" x="84" y="106" width="112" height="42" rx="4"/><text class="d-title mono" x="100" y="132">db-01</text>
+          <rect class="d-node" x="84" y="184" width="112" height="42" rx="4"/><text class="d-title mono" x="100" y="210">web-01</text>
+          <rect class="d-node" x="84" y="262" width="112" height="42" rx="4"/><text class="d-title mono" x="100" y="288">lb-01</text>
+          <text class="d-label" x="84" y="92">Hosts in scope</text>
 
           <!-- zones -->
           <g>
             <rect class="d-zone-fill" x="670" y="20" width="266" height="110" rx="8"/><rect class="d-zone" x="670" y="20" width="266" height="110" rx="8"/>
             <text class="d-label mono" x="686" y="42">agency-alpha</text>
-            <rect class="d-node" x="686" y="58" width="116" height="52" rx="4"/><text class="d-title mono" x="698" y="80" style="font-size:12.5px">linux-01</text><text class="d-sub" x="698" y="97">ansible, vault</text>
+            <rect class="d-node" x="686" y="58" width="116" height="52" rx="4"/><text class="d-title mono" x="698" y="80" style="font-size:12.5px">linux-01</text><text class="d-sub" x="698" y="97">ansible, python</text>
             <rect class="d-node" x="808" y="58" width="112" height="52" rx="4"/><text class="d-title mono" x="820" y="80" style="font-size:12.5px">linux-02</text><text class="d-sub" x="820" y="97">bash, ansible</text>
           </g>
           <g>
             <rect class="d-zone-fill" x="670" y="150" width="266" height="110" rx="8"/><rect class="d-zone" x="670" y="150" width="266" height="110" rx="8"/>
             <text class="d-label mono" x="686" y="172">agency-beta</text>
-            <rect class="d-node" x="686" y="188" width="116" height="52" rx="4"/><text class="d-title mono" x="698" y="210" style="font-size:12.5px">report-01</text><text class="d-sub" x="698" y="227">perl, python</text>
+            <rect class="d-node" x="686" y="188" width="116" height="52" rx="4"/><text class="d-title mono" x="698" y="210" style="font-size:12.5px">report-01</text><text class="d-sub" x="698" y="227">python</text>
             <rect class="d-node" x="808" y="188" width="112" height="52" rx="4"/><text class="d-title mono" x="820" y="210" style="font-size:12.5px">linux-03</text><text class="d-sub" x="820" y="227">bash, ansible</text>
           </g>
           <g>
@@ -630,8 +627,8 @@
           <path class="d-edge" d="M420 260 V330" marker-end="url(#tah)"/>
           <path class="d-edge" d="M480 260 V330" marker-end="url(#tah)"/>
           <path class="d-edge" d="M540 260 V330" marker-end="url(#tah)"/>
-          <rect class="d-node" x="352" y="332" width="84" height="42" rx="4"/><text class="d-title" x="394" y="358" text-anchor="middle">GitLab</text>
-          <rect class="d-node" x="440" y="332" width="80" height="42" rx="4"/><text class="d-title" x="480" y="358" text-anchor="middle">Vault</text>
+          <rect class="d-node" x="352" y="332" width="84" height="42" rx="4"/><text class="d-title" x="394" y="358" text-anchor="middle">Git</text>
+          <rect class="d-node" x="440" y="332" width="80" height="42" rx="4"/><text class="d-title" x="480" y="358" text-anchor="middle">Secrets</text>
           <rect class="d-node" x="524" y="332" width="84" height="42" rx="4"/><text class="d-title" x="566" y="358" text-anchor="middle">S3</text>
           <text class="d-sub" x="480" y="398" text-anchor="middle">Definitions, secrets, log archive and backups</text>
         </svg>
@@ -641,8 +638,9 @@
 
     <div class="topo-notes">
       <p><b style="color:var(--text)">Isolation is set by operators.</b> Each scope belongs to an agency, which is a department or network zone. A job is only handed to a runner in the same agency. Runners can’t choose their own agency.</p>
-      <p><b style="color:var(--text)">Work goes where it can run.</b> Runners advertise what they can do, such as Ansible collections, Vault access or Python. A job waits for a runner that meets its requirements, and binding a scope to particular runners keeps its jobs on them.</p>
+      <p><b style="color:var(--text)">Work goes where it can run.</b> Runners advertise what they can do, such as Ansible collections or a Python version. A job waits for a runner that meets its requirements, and binding a scope to particular runners keeps its jobs on them.</p>
       <p><b style="color:var(--text)">Checkouts are opt-in.</b> Running full Ansible projects requires an allowlisted repository, a commit pinned by the server, a read-only deploy key, and a secret scan of the checked-out tree.</p>
+      <p><b style="color:var(--text)">Keys can be short-lived.</b> A scope can sign in to its hosts with a certificate made for one run instead of a stored key, signed by the agency’s own CA.</p>
     </div>
   </div>
 </section>
@@ -669,7 +667,7 @@
           <figcaption class="log-bar"><span class="log-name">Activity</span><span class="log-meta">Searchable, kept as long as you choose</span></figcaption>
           <ol>
             <li><span><span class="who">alice@corp.example</span> changed the schedule of <b>nightly-db-backup</b></span><time>2m ago</time></li>
-            <li><span><span class="who">bob@corp.example</span> drained runner <b>linux-03</b></span><time>18m ago</time></li>
+            <li><span><span class="who">bob@corp.example</span> started <b>cert-renewal</b> during a freeze</span><time>18m ago</time></li>
             <li><span><span class="who">Git sync</span> updated 3 definitions</span><time>1h ago</time></li>
             <li><span><span class="who">svc-deploy</span> triggered <b>prod-release</b> with an API token</span><time>3h ago</time></li>
           </ol>
@@ -677,11 +675,13 @@
       </div>
       <dl class="gov-list">
         <div><dt>Access by department</dt><dd>AD groups map to roles and agencies through access grants, with seven permissions. Team leads can manage access for their own agencies without full admin rights.</dd></div>
-        <div><dt>Secrets by reference</dt><dd>Stored secrets are encrypted with AES-256-GCM, or read from HashiCorp Vault at dispatch. Become-passwords are never passed as environment variables.</dd></div>
+        <div><dt>Secrets by reference</dt><dd>Stored secrets are encrypted with AES-256-GCM, or read at dispatch from the agency’s own HashiCorp Vault, OpenBao or AWS Secrets Manager. An Ansible job can receive a secret as a file instead of a variable, and become-passwords and Ansible Vault passwords never appear in the environment.</dd></div>
+        <div><dt>SSH certificates</dt><dd>A scope can sign in with a short-lived certificate for each run instead of a stored key, signed by the agency’s own CA. Cronomicon prepares the hosts, tests each one before the switch, and retires the old keys.</dd></div>
+        <div><dt>Keys under control</dt><dd>Restrict a key to the runners you name, test a connection without running anything, and revoke a key from every runner at once. An agency can refuse runners that write secrets to disk.</dd></div>
         <div><dt>Masked everywhere</dt><dd>Secret values, SSH credentials and per-run overrides are replaced with <code>[REDACTED]</code> in run logs and the audit stream before anything is written.</dd></div>
-        <div><dt>A complete record</dt><dd>Runs, config changes, pushes and syncs land in one Activity feed. Retention is set per data type, and logs can be archived to S3.</dd></div>
+        <div><dt>A complete record</dt><dd>Runs, config changes, sign-ins and Git syncs land in one Activity feed. Retention is set per data type, and logs can be archived to S3.</dd></div>
         <div><dt>Calendars and SLAs</dt><dd>Working calendars skip holidays and change freezes, and agencies copy shared ones from a central catalogue. SLA deadlines flag late runs, and missed-run detection catches schedules that never fired.</dd></div>
-        <div><dt>Undo built in</dt><dd>Every definition keeps a revision history. Deleted jobs go to a recycle bin until an admin restores or purges them.</dd></div>
+        <div><dt>Undo built in</dt><dd>Definitions built in the app keep a revision history you can restore; those in Git have Git’s. Deleted jobs go to a recycle bin until an admin restores or purges them.</dd></div>
       </dl>
     </div>
   </div>
@@ -692,7 +692,7 @@
   <div class="wrap">
     <div class="band-head">
       <h2 id="dep-h">One binary. One database file.</h2>
-      <p>The API, scheduler and web UI are one Go process backed by a single SQLite file, with no message broker or separate database server. Look around in demo mode first. For a real deployment, run it as a container behind your reverse proxy and identity provider; the <a href="docs/administrator-manual.html#deployment">administrator manual</a> walks through a first deploy.</p>
+      <p>The API, scheduler and web UI are one Go process backed by a single SQLite file, with no message broker or separate database server. Look around in demo mode first. For a real deployment, run it as a container behind your reverse proxy and identity provider; the <a href="docs/administrator-manual.html#deployment">administrator manual</a> walks through a first deploy. Upgrading later? <a href="https://github.com/ResetSmith/cronomicon/blob/release/UPGRADING.md">UPGRADING.md</a> has the notes for each release, and <code>cronomicon preflight</code> reports what an upgrade will change before you start it.</p>
     </div>
 
     <div class="deploy">
@@ -723,6 +723,7 @@
         <dt>Runtime</dt><dd>One static Go binary, UI embedded</dd>
         <dt>State</dt><dd>SQLite, <code>/var/lib/cronomicon/cronomicon.db</code></dd>
         <dt>Sign-in</dt><dd>OIDC or trusted-header SSO</dd>
+        <dt>Secrets</dt><dd>Built-in encrypted store, HashiCorp Vault, OpenBao or AWS Secrets Manager</dd>
         <dt>Execution</dt><dd>SSH from the server (the local runner), plus runner agents on Linux and Windows</dd>
         <dt>Metrics</dt><dd>Prometheus at <code>/metrics</code></dd>
         <dt>Backups</dt><dd>Snapshots to S3 with <code>VACUUM INTO</code></dd>
@@ -781,6 +782,7 @@ MAILTO=""</span>
     <nav aria-label="Footer">
       <a href="https://github.com/ResetSmith/cronomicon">Source</a>
       <a href="https://github.com/ResetSmith/cronomicon/blob/release/CHANGELOG.md">Changelog</a>
+      <a href="https://github.com/ResetSmith/cronomicon/blob/release/UPGRADING.md">Upgrading</a>
       <a href="docs/">Documentation</a>
       <a href="https://github.com/ResetSmith/cronomicon/issues">Issues</a>
       <a href="https://github.com/ResetSmith/cronomicon/blob/release/LICENSE">License</a>

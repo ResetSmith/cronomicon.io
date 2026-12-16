@@ -287,7 +287,7 @@
       { lane: 4, name: "log-rotate-web", sched: "default", cron: "0 0,12 * * *", dur: 2.2 },
       { lane: 5, name: "python-metrics-export", sched: "hourly", cron: "10 */2 * * *", dur: 1.5 },
       { lane: 6, name: "win-update-check", sched: "default", cron: "0 6,18 * * *", dur: 2.2 },
-      { lane: 7, name: "perl-report-gen", sched: "weekdays", cron: "0 7 * * *", dur: 4 },
+      { lane: 7, name: "weekday-report-gen", sched: "weekdays", cron: "0 7 * * *", dur: 4 },
       { lane: 8, name: "disk-usage-audit", sched: "default", cron: "*/30 * * * *", dur: 3 }
     ];
     var LANES = [];
